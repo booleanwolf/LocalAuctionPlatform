@@ -1,0 +1,575 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f1923 0%, #1a2332 100%);
+    color: #fff;
+    min-height: 100vh;
+}
+
+.container {
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 70, 85, 0.3);
+}
+
+header h1 {
+    font-size: 2rem;
+    color: #ff4655;
+    text-shadow: 0 0 20px rgba(255, 70, 85, 0.5);
+}
+
+/* Team Selection */
+.team-selection {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 40px;
+    text-align: center;
+    border: 1px solid rgba(255, 70, 85, 0.2);
+}
+
+.team-selection h2 {
+    margin-bottom: 30px;
+    color: #ff4655;
+}
+
+.team-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.team-select-btn {
+    padding: 30px;
+    background: linear-gradient(135deg, rgba(255, 70, 85, 0.2) 0%, rgba(255, 107, 122, 0.2) 100%);
+    border: 2px solid #ff4655;
+    color: white;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.team-select-btn:hover {
+    background: linear-gradient(135deg, rgba(255, 70, 85, 0.4) 0%, rgba(255, 107, 122, 0.4) 100%);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 70, 85, 0.3);
+}
+
+.team-captain {
+    display: block;
+    font-size: 0.9rem;
+    color: #888;
+    margin-top: 10px;
+}
+
+/* Main Interface */
+.team-info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(255, 70, 85, 0.2);
+}
+
+.team-name-display h2 {
+    color: #ff4655;
+    margin-bottom: 5px;
+}
+
+.team-name-display p {
+    color: #888;
+}
+
+.money-display {
+    text-align: right;
+}
+
+.money-label {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.money-value {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #4caf50;
+}
+
+/* Content Grid */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Player Panel */
+.player-panel {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 25px;
+    border: 1px solid rgba(255, 70, 85, 0.2);
+}
+
+.player-panel h3 {
+    margin-bottom: 20px;
+    color: #ff4655;
+}
+
+.timer-display {
+    background: linear-gradient(135deg, #ff4655 0%, #ff6b7a 100%);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(255, 70, 85, 0.4);
+}
+
+.timer-label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.timer-value {
+    font-size: 3rem;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+}
+
+.current-player-display {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.no-player {
+    text-align: center;
+    color: #666;
+}
+
+.placeholder-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    opacity: 0.3;
+}
+
+.player-card {
+    width: 100%;
+}
+
+.player-card h3 {
+    font-size: 2rem;
+    color: #ff4655;
+    margin-bottom: 15px;
+}
+
+.player-tier {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.tier-S { background: #ff4655; }
+.tier-A { background: #ff9800; }
+.tier-B { background: #2196f3; }
+.tier-C { background: #4caf50; }
+
+.player-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.detail-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px;
+    border-radius: 5px;
+}
+
+.detail-label {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.detail-value {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.current-bid-display {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.current-bid-display h4 {
+    margin-bottom: 15px;
+    color: #ffd700;
+}
+
+.bid-team {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.bid-amount {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #4caf50;
+}
+
+/* Controls Panel */
+.controls-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Controls Panel */
+.controls-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.available-players-section {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid rgba(255, 70, 85, 0.2);
+}
+
+.available-players-section h3 {
+    margin-bottom: 15px;
+    color: #ff4655;
+}
+
+.player-dropdown {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.player-dropdown:focus {
+    outline: none;
+    border-color: #ff4655;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.player-dropdown option {
+    background: #1a2332;
+    color: white;
+    padding: 10px;
+}
+
+.dropdown-player-info {
+    margin-top: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    display: none;
+}
+
+.dropdown-player-info.show {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdown-player-info .player-tier {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.dropdown-player-info .player-name {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.dropdown-player-info .player-status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+.player-status.available {
+    background: #4caf50;
+    color: white;
+}
+
+.player-status.sold {
+    background: #dc3545;
+    color: white;
+}
+
+.dropdown-player-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.dropdown-detail-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 8px;
+    border-radius: 5px;
+}
+
+.dropdown-detail-label {
+    font-size: 0.75rem;
+    color: #888;
+    margin-bottom: 3px;
+}
+
+.dropdown-detail-value {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.bidding-section {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 25px;
+    border: 1px solid rgba(255, 70, 85, 0.2);
+}
+
+.bidding-section h3 {
+    margin-bottom: 20px;
+    color: #ff4655;
+}
+
+.current-bid-preview {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.current-bid-preview span {
+    font-weight: bold;
+    color: #ffd700;
+}
+
+.bid-buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.bid-increment-btn {
+    padding: 20px;
+    background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(76, 175, 80, 0.3);
+}
+
+.bid-increment-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5);
+}
+
+.bid-increment-btn:active {
+    transform: translateY(0);
+}
+
+.bid-amount {
+    font-size: 1.2rem;
+    color: #ffffff;
+}
+
+.quick-bid-section {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.quick-bid-section label {
+    display: block;
+    margin-bottom: 10px;
+    color: #888;
+}
+
+.quick-bid-section input {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    color: white;
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.custom-bid-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #2196f3 0%, #42a5f5 100%);
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.custom-bid-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(33, 150, 243, 0.4);
+}
+
+/* Team Roster */
+.team-roster {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 25px;
+    border: 1px solid rgba(255, 70, 85, 0.2);
+}
+
+.team-roster h3 {
+    margin-bottom: 20px;
+    color: #ff4655;
+}
+
+.roster-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.empty-roster {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+}
+
+.roster-player {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border-left: 4px solid #4caf50;
+}
+
+.roster-player-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.roster-player-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: #888;
+    margin-top: 8px;
+}
+
+.roster-player-price {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ff4655;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff6b7a;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .bid-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .team-info-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .money-display {
+        text-align: center;
+    }
+}

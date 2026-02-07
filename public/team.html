@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Captain - Valorant Auction</title>
+    <link rel="stylesheet" href="team-style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Abnormal Admirals Valorant Showdown Auction</h1>
+        </header>
+
+        <!-- Team Selection -->
+        <div id="teamSelection" class="team-selection">
+            <h2>Select Your Team</h2>
+            <div id="teamButtons" class="team-buttons"></div>
+        </div>
+
+        <!-- Main Interface (Hidden until team selected) -->
+        <div id="mainInterface" class="main-interface" style="display: none;">
+            <!-- Team Info Header -->
+            <div class="team-info-header">
+                <div class="team-name-display">
+                    <h2 id="selectedTeamName">Team Name</h2>
+                    <p id="selectedCaptainName">Captain Name</p>
+                </div>
+                <div class="money-display">
+                    <div class="money-label">Available Money</div>
+                    <div class="money-value" id="teamMoney">$10,000</div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <!-- Left Panel - Current Player -->
+                <div class="player-panel">
+                    <h3>Current Player on Auction</h3>
+                    <div class="timer-display">
+                        <div class="timer-label">TIME REMAINING</div>
+                        <div class="timer-value" id="timer">30</div>
+                    </div>
+                    
+                    <div id="currentPlayerDisplay" class="current-player-display">
+                        <div class="no-player">
+                            <div class="placeholder-icon">⏳</div>
+                            <p>Waiting for auction to start...</p>
+                        </div>
+                    </div>
+
+                    <div class="current-bid-display">
+                        <h4>Highest Bid</h4>
+                        <div class="bid-info">
+                            <div class="bid-team" id="highestBidTeam">No bids yet</div>
+                            <div class="bid-amount" id="highestBidAmount">$0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel - Bidding Controls & Team Roster -->
+                <div class="controls-panel">
+                    <!-- Available Players Dropdown -->
+                    <div class="available-players-section">
+                        <h3>Available Players</h3>
+                        <select id="playerDropdown" class="player-dropdown">
+                            <option value="">Select to view player details...</option>
+                        </select>
+                        <div id="dropdownPlayerInfo" class="dropdown-player-info"></div>
+                    </div>
+
+                    <!-- Bidding Section -->
+                    <div class="bidding-section">
+                        <h3>Place Your Bid</h3>
+                        
+                        <div class="current-bid-preview">
+                            <div>Current Bid: <span id="currentBidPreview">$0</span></div>
+                            <div>Your New Bid: <span id="newBidPreview">$0</span></div>
+                        </div>
+
+                        <div class="bid-buttons">
+                            <button class="bid-increment-btn" onclick="placeBid(100)">
+                                <span class="bid-amount">+$100</span>
+                            </button>
+                            <button class="bid-increment-btn" onclick="placeBid(200)">
+                                <span class="bid-amount">+$200</span>
+                            </button>
+                            <button class="bid-increment-btn" onclick="placeBid(300)">
+                                <span class="bid-amount">+$300</span>
+                            </button>
+                            <button class="bid-increment-btn" onclick="placeBid(500)">
+                                <span class="bid-amount">+$500</span>
+                            </button>
+                            <button class="bid-increment-btn" onclick="placeBid(1000)">
+                                <span class="bid-amount">+$1000</span>
+                            </button>
+                        </div>
+
+                        <!-- <div class="quick-bid-section">
+                            <label for="customBid">Custom Amount:</label>
+                            <input type="number" id="customBid" placeholder="Enter amount" min="300" step="10">
+                            <button class="custom-bid-btn" onclick="placeCustomBid()">BID CUSTOM</button>
+                        </div> -->
+                    </div>
+
+                    <!-- Team Roster -->
+                    <div class="team-roster">
+                        <h3>Your Team Roster</h3>
+                        <div id="teamRoster" class="roster-list">
+                            <div class="empty-roster">
+                                <p>No players yet</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 20px; margin-top: 30px; color: #888; font-size: 0.9rem;">
+        Developed by <a href="https://www.linkedin.com/in/tam1m/" target="_blank" style="color: #ff4655; text-decoration: none;">tam1m</a>
+    </footer>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="team-script.js"></script>
+</body>
+</html>

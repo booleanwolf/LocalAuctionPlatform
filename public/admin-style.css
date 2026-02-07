@@ -1,0 +1,639 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f1923 0%, #1a2332 100%);
+    color: #fff;
+    min-height: 100vh;
+}
+
+.container {
+    padding: 20px;
+    max-width: 1800px;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 70, 85, 0.3);
+}
+
+header h1 {
+    font-size: 2rem;
+    color: #ff4655;
+    text-shadow: 0 0 20px rgba(255, 70, 85, 0.5);
+}
+
+.reset-btn {
+    padding: 12px 30px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.reset-btn:hover {
+    background: #c82333;
+    transform: scale(1.05);
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 350px 1fr 350px;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* Left Panel */
+.left-panel {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid rgba(255, 70, 85, 0.2);
+}
+
+.control-panel h2 {
+    margin-bottom: 20px;
+    color: #ff4655;
+}
+
+.timer-section {
+    margin-bottom: 25px;
+}
+
+.timer-display {
+    background: linear-gradient(135deg, #ff4655 0%, #ff6b7a 100%);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(255, 70, 85, 0.4);
+}
+
+.timer-label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.timer-value {
+    font-size: 3rem;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+}
+
+.toggle-timer-btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 5px;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.toggle-timer-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.toggle-timer-btn.paused {
+    background: rgba(76, 175, 80, 0.3);
+    border-color: #4caf50;
+}
+
+.player-selection h3 {
+    margin-bottom: 15px;
+}
+
+.tier-filter {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.tier-btn {
+    padding: 8px 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.tier-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.tier-btn.active {
+    background: #ff4655;
+    border-color: #ff4655;
+}
+
+.player-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.player-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.player-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #ff4655;
+    transform: translateX(5px);
+}
+
+.player-item.sold {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.player-item.sold:hover {
+    transform: none;
+    border-color: transparent;
+}
+
+.player-tier {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    margin-right: 10px;
+}
+
+.tier-S { background: #ff4655; }
+.tier-A { background: #ff9800; }
+.tier-B { background: #2196f3; }
+.tier-C { background: #4caf50; }
+
+.sell-btn {
+    width: 100%;
+    padding: 15px;
+    background: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+.sell-btn:hover:not(:disabled) {
+    background: #45a049;
+    transform: scale(1.02);
+}
+
+.sell-btn:disabled {
+    background: #666;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Center Panel */
+.center-panel {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 30px;
+    border: 1px solid rgba(255, 70, 85, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.center-bid-section {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 215, 0, 0.05) 100%);
+    border: 2px solid #ffd700;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+}
+
+.center-bid-section h3 {
+    font-size: 1.5rem;
+    color: #ffd700;
+    margin-bottom: 20px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.center-bid-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.center-bid-team {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.center-bid-amount {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #4caf50;
+    text-shadow: 0 0 20px rgba(76, 175, 80, 0.5);
+    font-family: 'Courier New', monospace;
+}
+
+.player-display {
+    width: 100%;
+    text-align: center;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.no-player {
+    padding: 40px 20px;
+    width: 100%;
+}
+
+.placeholder-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    opacity: 0.3;
+}
+
+.no-player h2 {
+    color: #888;
+    margin-bottom: 10px;
+}
+
+.no-player p {
+    color: #666;
+}
+
+.player-card {
+    background: linear-gradient(135deg, rgba(255, 70, 85, 0.1) 0%, rgba(255, 107, 122, 0.1) 100%);
+    border: 2px solid #ff4655;
+    border-radius: 15px;
+    padding: 40px;
+    animation: slideIn 0.5s ease;
+    width: 100%;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.player-card h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: #ff4655;
+}
+
+.player-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.info-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.info-item:nth-child(5),
+.info-item:nth-child(6) {
+    grid-column: span 1;
+}
+
+.info-item:nth-child(7) {
+    grid-column: span 3;
+}
+
+.info-label {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.info-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+/* Right Panel - Bid Logs */
+.right-panel {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid rgba(255, 70, 85, 0.2);
+}
+
+.right-panel h2 {
+    margin-bottom: 20px;
+    color: #ff4655;
+}
+
+.bid-logs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.bid-logs-header h2 {
+    margin-bottom: 0;
+}
+
+.bid-count {
+    background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: white;
+    box-shadow: 0 2px 10px rgba(76, 175, 80, 0.3);
+}
+
+.bid-logs-list {
+    max-height: 700px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bid-log-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #4caf50;
+    animation: slideInRight 0.3s ease;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.bid-log-time {
+    font-size: 0.75rem;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.bid-log-team {
+    font-weight: bold;
+    font-size: 1rem;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.bid-log-amount {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #4caf50;
+}
+
+.bid-log-increment {
+    font-size: 0.9rem;
+    color: #ffd700;
+    margin-left: 10px;
+}
+
+/* Teams Overview Section (Bottom) */
+.teams-overview-section {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid rgba(255, 70, 85, 0.2);
+    margin-top: 30px;
+}
+
+.teams-overview-section h2 {
+    margin-bottom: 20px;
+    color: #ff4655;
+}
+
+.teams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+}
+
+.team-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border-left: 4px solid #ff4655;
+}
+
+.team-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.team-name {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.team-money {
+    color: #4caf50;
+    font-weight: bold;
+}
+
+.team-players {
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+.team-player {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.player-name {
+    color: #fff;
+}
+
+.bought-for {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ff4655;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff6b7a;
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+    .main-content {
+        grid-template-columns: 300px 1fr 300px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .center-panel {
+        order: -1;
+    }
+}
+
+/* Bid Notification Overlay */
+.bid-notification-overlay {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    transition: none;
+}
+
+.bid-notification-overlay.show {
+    opacity: 1;
+    animation: bidPulse 1s ease;
+}
+
+@keyframes bidPulse {
+    0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+    }
+    10% {
+        transform: translateY(0) scale(1.1);
+        opacity: 1;
+    }
+    20% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-120%);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+.bid-notification-overlay.slide-up {
+    animation: slideUp 0.5s ease forwards;
+}
+
+.bid-notification-overlay.fade-out {
+    animation: fadeOut 0.5s ease forwards;
+}
+
+.bid-notification-content {
+    background: linear-gradient(135deg, #ff4655 0%, #ff6b7a 100%);
+    padding: 40px 60px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(255, 70, 85, 0.8);
+    border: 3px solid #fff;
+}
+
+.bid-notification-content div {
+    font-size: 3rem;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .bid-notification-content {
+        padding: 30px 40px;
+    }
+    
+    .bid-notification-content div {
+        font-size: 2rem;
+    }
+}

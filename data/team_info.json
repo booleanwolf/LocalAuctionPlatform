@@ -1,0 +1,52 @@
+{
+  "teams": [
+    {
+      "id": 1,
+      "name": "Pankaj Vai er Team",
+      "captain": "AA OldMonk#2550",
+      "initialMoney": 200000,
+      "currentMoney": 200000,
+      "players": []
+    },
+    {
+      "id": 2,
+      "name": "Raindeer Vai er Team",
+      "captain": "AA RaiNdEEr#CAMRA",
+      "initialMoney": 200000,
+      "currentMoney": 200000,
+      "players": []
+    },
+    {
+      "id": 3,
+      "name": "Zukti Vai er Team",
+      "captain": "AdmiralZ#VAN6",
+      "initialMoney": 200000,
+      "currentMoney": 200000,
+      "players": []
+    },
+    {
+      "id": 4,
+      "name": "Sojol Vai er Team",
+      "captain": "NoOne Æ#saj0l",
+      "initialMoney": 200000,
+      "currentMoney": 200000,
+      "players": []
+    },
+    {
+      "id": 5,
+      "name": "Joker Vai er Team",
+      "captain": "Joker Bhai",
+      "initialMoney": 200000,
+      "currentMoney": 200000,
+      "players": []
+    },
+    {
+      "id": 6,
+      "name": "Heiserburger Vai er Team",
+      "captain": "Heisenburger Æ#1024",
+      "initialMoney": 200000,
+      "currentMoney": 200000,
+      "players": []
+    }
+  ]
+}

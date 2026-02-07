@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valorant Auction System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f1923 0%, #1a2332 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 800px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #ff4655;
+            text-shadow: 0 0 20px rgba(255, 70, 85, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #888;
+            margin-bottom: 50px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .role-btn {
+            padding: 40px 60px;
+            background: linear-gradient(135deg, rgba(255, 70, 85, 0.2) 0%, rgba(255, 107, 122, 0.2) 100%);
+            border: 2px solid #ff4655;
+            border-radius: 15px;
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .role-btn:hover {
+            background: linear-gradient(135deg, rgba(255, 70, 85, 0.4) 0%, rgba(255, 107, 122, 0.4) 100%);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 70, 85, 0.4);
+        }
+
+        .role-icon {
+            font-size: 4rem;
+        }
+
+        .role-description {
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 10px;
+        }
+
+        .info-section {
+            margin-top: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 70, 85, 0.2);
+        }
+
+        .info-section h2 {
+            color: #ff4655;
+            margin-bottom: 15px;
+        }
+
+        .info-section p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Abnormal Admirals Valorant Showdown Auction</h1>
+        <p class="subtitle">Real-time Player Auction Platform</p>
+
+        <div class="buttons">
+            <a href="/admin-login.html" class="role-btn">
+                <div class="role-icon">👑</div>
+                <div>ADMIN</div>
+                <div class="role-description">Control the auction</div>
+            </a>
+
+            <a href="/team.html" class="role-btn">
+                <div class="role-icon">⚔️</div>
+                <div>TEAM CAPTAIN</div>
+                <div class="role-description">Bid on players</div>
+            </a>
+        </div>
+
+        <div class="info-section">
+            <h2>How It Works</h2>
+            <p>
+                <strong>Admin Panel:</strong> Select players from different tiers and start auctions. 
+                Control the timer and sell players to the highest bidder.<br><br>
+                
+                <strong>Team Captain Panel:</strong> Join your team, place bids on players, 
+                and build your roster within your budget.<br><br>
+                
+                <strong>Real-time Updates:</strong> All participants see live bidding updates, 
+                timer countdowns, and auction results instantly.
+            </p>
+        </div>
+
+        <footer style="margin-top: 50px; color: #888; font-size: 0.9rem;">
+            Developed by <a href="https://www.linkedin.com/in/tam1m/" target="_blank" style="color: #ff4655; text-decoration: none;">tam1m</a>
+        </footer>
+    </div>
+</body>
+</html>
